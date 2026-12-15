@@ -4,6 +4,22 @@ Changes to `rules.json`. Newest first. Dates are when the rules were checked.
 
 Every change moves `rules_version` forward, and its entry here names the new version.
 
+## rules_version 2026-12-16
+
+Checked on 15 December 2026.
+
+- Added when nothing is owed: extraordinary circumstances for UK and EU flights, and the exceptions
+  and EUR 4 minimum for EU rail.
+- Added that a flight arrives when a door opens, not when it lands.
+- Added where to go next when a claim is refused: CEDR and the CAA for UK flights, enforcement bodies
+  and courts for EU flights, and the Rail Ombudsman for UK rail.
+- Added that Southern and Thameslink want the claim from the person who was delayed.
+- Added `outer_limit`, the longest a claim might still work, for Italy, the Netherlands, Austria,
+  Greece and Sweden. The figures were already in the notes.
+- Added three rules to `defaults` for choosing between dates.
+- UK flight dispute limits now cite the CAA. The figures haven't changed.
+- The README no longer says bots carry a backup copy of the rules. They don't.
+
 ## rules_version 2026-12-15
 
 - Added `rules_version`, a date that bots compare between runs to see whether the rules changed.

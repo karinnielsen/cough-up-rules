@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rules_version": "2026-12-15",
+  "rules_version": "2026-12-16",
   "updated": "2026-12-15",
   "defaults": {
     "chase_days_if_no_committed_window": [14, 28],
@@ -12,6 +12,9 @@
     "deadline_warnings_days_before_28_day_rail_window": [7],
     "auto_send_default": false,
     "currency_rule": "Claim in the scheme's currency. Show the user's currency alongside only as an approximate conversion; no exchange-rate source is documented.",
+    "safe_date_rule": "Plan to the shortest claim window among the countries where the passenger could claim: the departure and arrival countries. This is the date to file by to be safe.",
+    "outer_date_rule": "Where a claim window has an outer_limit, show it as the date a claim might still work, with the fact's status. Never plan to it.",
+    "unknown_country_rule": "If a country's claim window is null, say it's unknown. Use the shortest known window among the other countries as the safe date, and never show an outer date for the unknown one.",
     "deadline_warnings_note": "Set only for trips the user chooses to claim; skip any date already passed.",
     "auto_send_scope": "Off unless the user switches it on in chat. Covers only the first claim email for a trip the user confirmed, to a claims address listed for that carrier in these rules. Never chasers, replies, forms, bank details, ID uploads, ADR referrals or hand-offs."
   },
@@ -53,6 +56,12 @@
           "status": "verified",
           "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
           "note": "Stated in the European Commission's 2024 guidelines on EU261 (section 2.1.1). Applied to UK261 by analogy; UK courts' own reading not checked."
+        },
+        {
+          "value": "No compensation for a cancellation or a long delay if the airline proves it was caused by extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/5",
+          "note": "Article 5(3), written for cancellations. Its use for long delays, and the tests that follow, are from the Commission's guidelines on EU261 (sections 4.4.7 and 5: https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng), applied to UK261 by analogy. The airline has to prove it, so ask for the specific cause. The event must be outside the airline's normal activity and its actual control, such as weather that makes the flight unsafe. A technical fault that comes with running aircraft normally does not count."
         }
       ],
       "delay_thresholds": [
@@ -73,6 +82,12 @@
           "status": "verified",
           "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/4",
           "note": "Article 4(3)."
+        },
+        {
+          "value": "Arrival time is when at least one of the aircraft's doors opens, not when it lands.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines on EU261, section 3.3.3 (CJEU case C-452/13). Applied to UK261 by analogy; UK courts' own reading not checked."
         }
       ],
       "compensation": [
@@ -122,12 +137,14 @@
       "adr": {
         "value": {
           "body": "AviationADR",
+          "other_bodies": ["CEDR"],
+          "if_airline_in_neither": "the CAA's Passenger Advice and Complaints Team, which can't make a binding decision",
           "wait_before_adr": { "amount": 8, "unit": "weeks", "counted_from": "the complaint to the airline", "unless": "the airline sends a final response (deadlock letter) sooner" },
-          "adr_deadline": { "amount": 12, "unit": "months", "counted_from": "the airline's final response" }
+          "adr_deadline": { "amount": 12, "unit": "months", "counted_from": "the airline's final response", "if_no_response": "12 months from the passenger's last written message to the airline" }
         },
         "status": "verified",
-        "source_url": "https://aviationadr.org.uk/what-to-do-before",
-        "note": "Only for airlines that are members of AviationADR. Which airlines use which ADR body is not in this file."
+        "source_url": "https://www.caa.co.uk/passengers-and-public/resolving-travel-problems/how-the-caa-can-help/alternative-dispute-resolution/",
+        "note": "AviationADR and CEDR each cover only their own member airlines. Which airline uses which is not in this file: the airline should say, and the CAA page lists them. AviationADR gives the same time limits: https://aviationadr.org.uk/what-to-do-before"
       }
     },
     {
@@ -174,6 +191,12 @@
           "source_url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj/eng",
           "note": "Regulation (EU) 2026/2202, new Article 7 rules on requests for compensation.",
           "applies_from": "2027-10-23"
+        },
+        {
+          "value": "No compensation for a cancellation or a long delay if the airline proves it was caused by extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Article 5(3), and Commission guidelines, sections 4.4.7 and 5. The airline has to prove it, so ask for the specific cause. The event must be outside the airline's normal activity and its actual control, such as weather that makes the flight unsafe. A technical fault that comes with running aircraft normally does not count."
         }
       ],
       "delay_thresholds": [
@@ -194,6 +217,12 @@
           "status": "verified",
           "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
           "note": "Article 4(3)."
+        },
+        {
+          "value": "Arrival time is when at least one of the aircraft's doors opens, not when it lands.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, section 3.3.3 (CJEU case C-452/13)."
         }
       ],
       "compensation": [
@@ -255,6 +284,7 @@
         {
           "applies_to": "IT",
           "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "outer_limit": { "amount": 10, "unit": "years", "counted_from": "the date of the flight" },
           "status": "secondary",
           "source_url": "https://apps.dirittopratico.it/sentenza/cassazione/roma/2024/4427.html",
           "note": "Unsettled: 2 or 10 years. Plan on 2. Court of Cassation ruling 4427/2024, read on a non-official site."
@@ -262,6 +292,7 @@
         {
           "applies_to": "NL",
           "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "outer_limit": { "amount": 5, "unit": "years", "counted_from": "the date of the flight" },
           "status": "secondary",
           "source_url": "https://www.vertraging-vlucht.nl/verjaring-vluchtclaim",
           "note": "Unsettled: 2 or 5 years. Plan on 2. Non-official source."
@@ -290,6 +321,7 @@
         {
           "applies_to": "AT",
           "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "outer_limit": { "amount": 30, "unit": "years", "counted_from": "the date of the flight" },
           "status": "secondary",
           "source_url": "https://www.flugzuspaet.at",
           "note": "Unsettled: 3 or 30 years. Plan on 3. Official legal database (not checked): https://www.ris.bka.gv.at"
@@ -304,6 +336,7 @@
         {
           "applies_to": "GR",
           "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "outer_limit": { "amount": 20, "unit": "years", "counted_from": "the date of the flight" },
           "status": "secondary",
           "source_url": "https://www.airtravelrights.com",
           "note": "Unsettled: 2 or 20 years. Plan on 2. Non-official source."
@@ -318,6 +351,7 @@
         {
           "applies_to": "SE",
           "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "outer_limit": { "amount": 10, "unit": "years", "counted_from": "the date of the flight" },
           "status": "unverified",
           "source_url": "https://www.riksdagen.se",
           "note": "The general period is 10 years; sites say 3. Plan on 3. Not checked against the statute."
@@ -383,10 +417,15 @@
         }
       ],
       "adr": {
-        "value": null,
-        "status": "unverified",
-        "source_url": null,
-        "note": "The 8-week wait before ADR is a UK rule. Waits and ADR bodies in other countries are unverified."
+        "value": {
+          "body": "the national enforcement body of the departure country, or of the arrival country for a flight from outside the EU",
+          "when": "after complaining to the airline, if its answer is unsatisfactory or it doesn't reply",
+          "wait_before_adr": null,
+          "court": "for a flight between two EU countries with one airline, the courts of the departure or the arrival country, or of the airline's home country"
+        },
+        "status": "verified",
+        "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+        "note": "Commission guidelines, sections 8.1 and 9.1. Enforcement bodies don't have to act on each passenger's complaint. The Commission recommends that airlines reply within 2 months, but that isn't a legal deadline. The 8-week wait is a UK rule; waits, deadlines and ADR bodies in other countries are unverified."
       }
     },
     {
@@ -402,6 +441,13 @@
           "status": "verified",
           "source_url": "https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/",
           "note": "The operator's own scheme page decides the exact rules."
+        },
+        {
+          "applies_to": "Southern, Thameslink",
+          "value": "The claim must be made by the person who was delayed, except under mitigating circumstances.",
+          "status": "verified",
+          "source_url": "https://www.southernrailway.com/help-and-support/journey-problems/delay-repay",
+          "note": "Thameslink says the same: https://www.thameslinkrailway.com/help-and-support/journey-problems/delay-repay . Both describe how to add claims for people who travelled together. Other operators not checked."
         }
       ],
       "delay_thresholds": [
@@ -439,10 +485,14 @@
         }
       ],
       "adr": {
-        "value": null,
-        "status": "unverified",
-        "source_url": null,
-        "note": "ADR for UK rail is not covered in this version."
+        "value": {
+          "body": "Rail Ombudsman",
+          "wait_before_adr": { "amount": 40, "unit": "working days", "counted_from": "the train company receiving the complaint", "unless": "it sends a final response (deadlock letter) sooner" },
+          "adr_deadline": { "amount": 12, "unit": "months", "counted_from": "the train company's final response" }
+        },
+        "status": "verified",
+        "source_url": "https://www.railombudsman.org/en/faq",
+        "note": "For a complaint the train company hasn't resolved, so complain to it first. The Ombudsman doesn't take claims over GBP 2,500 or issues outside the train company's control."
       }
     },
     {
@@ -458,6 +508,18 @@
           "status": "verified",
           "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
           "note": "Article 19(1)."
+        },
+        {
+          "value": "No compensation if the railway proves the delay was caused directly by extraordinary circumstances outside the running of the railway (such as extreme weather), by the passenger, or by a third party it couldn't have stopped (such as people on the track or cable theft).",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(10). The railway has to prove it. Strikes by its own staff, and acts by other train companies or the track and station managers, are not covered by the third-party exception."
+        },
+        {
+          "value": "No compensation if the passenger was told about the delay before buying the ticket, or if re-routing kept the delay under 60 minutes.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(9)."
         }
       ],
       "delay_thresholds": [
@@ -477,6 +539,12 @@
           "status": "verified",
           "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
           "note": "Article 19(1): the minimum compensation. Operators may pay more."
+        },
+        {
+          "value": { "operator_may_refuse_payments_under": { "amount": 4, "currency": "EUR", "per": "ticket" } },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(8): operators may set a minimum below which nothing is paid; it may not exceed EUR 4 per ticket."
         }
       ],
       "claim_windows": [
