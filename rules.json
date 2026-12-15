@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-15",
+  "regimes": [
+    {
+      "id": "uk261",
+      "name": "UK261: retained Regulation (EC) No 261/2004 (flights)",
+      "mode": "flight",
+      "scope": "v1",
+      "status": "verified",
+      "source_url": "https://www.legislation.gov.uk/eur/2004/261/contents",
+      "eligibility": [
+        {
+          "value": "The flight decides, not where the passenger lives. Covers passengers leaving a UK airport on any airline.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/3",
+          "note": "Article 3(1)(a)."
+        },
+        {
+          "value": "Covers passengers flying into the UK from outside it when the operating airline is a UK or EU (Community) carrier.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/3",
+          "note": "Article 3(1)(b)(i). Not if the passenger already got benefits or compensation and assistance in the other country."
+        },
+        {
+          "value": "Covers passengers flying into an EU member state from outside the UK when the operating airline is a UK carrier.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/3",
+          "note": "Article 3(1)(b)(ii). Not if the passenger already got benefits or compensation and assistance in the other country."
+        },
+        {
+          "value": "Connecting flights on one booking count as one journey.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Stated in the European Commission's 2024 guidelines on EU261 (section 2.1.1). Applied to UK261 by analogy; UK courts' own reading not checked."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": { "event": "arrival_delay", "min_minutes": 180 },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Arrival 3 hours or more late. The 3-hour rule comes from case law, set out in the Commission's guidelines; it is not written in Article 6 itself."
+        },
+        {
+          "value": { "event": "cancellation", "compensation_unless_notice_days_at_least": 14 },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/5",
+          "note": "Article 5(1)(c) says 'two weeks'. Shorter notice can still rule out compensation if the airline offered re-routing within set times (Article 5(1)(c)(ii) and (iii))."
+        },
+        {
+          "value": { "event": "denied_boarding", "rule": "Boarding denied against the passenger's will: compensation at the Article 7 amounts." },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/4",
+          "note": "Article 4(3)."
+        }
+      ],
+      "compensation": [
+        {
+          "value": [
+            { "amount": 220, "currency": "GBP", "distance_km_max": 1500 },
+            { "amount": 350, "currency": "GBP", "distance_km_min": 1500, "distance_km_max": 3500 },
+            { "amount": 520, "currency": "GBP", "distance_km_min": 3500 }
+          ],
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/7",
+          "note": "Article 7(1). Distance is measured by the great circle route. The same amounts apply to delay, cancellation and denied boarding."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "GB-ENG, GB-WLS",
+          "value": { "amount": 6, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2004/261/article/3",
+          "note": "Article 3(9) sends limitation to section 9 of the Limitation Act 1980 (six years): https://www.legislation.gov.uk/ukpga/1980/58/section/9 . The CAA gives six years too."
+        },
+        {
+          "applies_to": "GB-SCT",
+          "value": { "amount": 5, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "verified",
+          "source_url": "https://www.caa.co.uk/publication/download/15108",
+          "note": "CAA compliance report, footnote 1: 'In Scotland a five year limit applies.' Statute: Prescription and Limitation (Scotland) Act 1973 s6, https://www.legislation.gov.uk/ukpga/1973/52/section/6"
+        },
+        {
+          "applies_to": "GB-NIR",
+          "value": { "amount": 6, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "verified",
+          "source_url": "https://www.caa.co.uk/publication/download/15108",
+          "note": "The CAA (the UK regulator) states six years for England, Wales and Northern Ireland. The Northern Ireland statute text itself was not checked."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "UK261 sets no reply deadline for airlines. No airline's own committed reply window has been checked."
+        }
+      ],
+      "adr": {
+        "value": {
+          "body": "AviationADR",
+          "wait_before_adr": { "amount": 8, "unit": "weeks", "counted_from": "the complaint to the airline", "unless": "the airline sends a final response (deadlock letter) sooner" },
+          "adr_deadline": { "amount": 12, "unit": "months", "counted_from": "the airline's final response" }
+        },
+        "status": "verified",
+        "source_url": "https://aviationadr.org.uk/what-to-do-before",
+        "note": "Only for airlines that are members of AviationADR. Which airlines use which ADR body is not in this file."
+      }
+    },
+    {
+      "id": "eu261",
+      "name": "EU261: Regulation (EC) No 261/2004 (flights)",
+      "mode": "flight",
+      "scope": "v1",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+      "eligibility": [
+        {
+          "value": "The flight decides, not where the passenger lives. Covers passengers leaving an EU airport on any airline.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+          "note": "Article 3(1)(a)."
+        },
+        {
+          "value": "Covers passengers flying into the EU from outside it when the operating airline is licensed in the EU.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+          "note": "Article 3(1)(b). Not if the passenger already got benefits or compensation and assistance in that country."
+        },
+        {
+          "value": "Also applies in Iceland, Norway and Switzerland.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, footnote 20 (EEA Agreement; EU-Swiss Air Transport Agreement). Swiss FOCA confirms: https://www.bazl.admin.ch/en/airpassengerrights"
+        },
+        {
+          "value": "Outermost regions count as EU: Guadeloupe, French Guiana, Martinique, Mayotte, Réunion, Saint Barthélemy, Saint-Martin, the Azores, Madeira and the Canary Islands.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, section 2.1.1 (Article 355(1) TFEU)."
+        },
+        {
+          "value": "Connecting flights on one booking count as one journey: the first departure and the final destination decide.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, section 2.1.1."
+        },
+        {
+          "value": "From 23 October 2027 an airline may ask a third party claiming for a passenger for proof of a valid mandate.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj/eng",
+          "note": "Regulation (EU) 2026/2202, new Article 7 rules on requests for compensation.",
+          "applies_from": "2027-10-23"
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": { "event": "arrival_delay", "min_minutes": 180 },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Arrival 3 hours or more late (Commission guidelines, section 3). Regulation (EU) 2026/2202 keeps 'a delay at arrival exceeding three hours' from 23 October 2027."
+        },
+        {
+          "value": { "event": "cancellation", "compensation_unless_notice_days_at_least": 14 },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+          "note": "Article 5(1)(c) says 'two weeks'. Shorter notice can still rule out compensation if the airline offered re-routing within set times."
+        },
+        {
+          "value": { "event": "denied_boarding", "rule": "Boarding denied against the passenger's will: compensation at the Article 7 amounts." },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+          "note": "Article 4(3)."
+        }
+      ],
+      "compensation": [
+        {
+          "value": [
+            { "amount": 250, "currency": "EUR", "distance_km_max": 1500 },
+            { "amount": 400, "currency": "EUR", "distance_km_min": 1500, "distance_km_max": 3500, "also": "all flights within the EU over 1,500 km" },
+            { "amount": 600, "currency": "EUR", "distance_km_min": 3500, "except": "flights within the EU" }
+          ],
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004R0261",
+          "note": "Article 7(1). The same amounts apply to delay, cancellation and denied boarding. Regulation (EU) 2026/2202 keeps EUR 250 / 400 / 600 from 23 October 2027."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": { "rule": "national", "detail": "EU261 sets no time limit before 23 October 2027; each country's own law decides." },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, section 9.2, following CJEU case C-139/11 (CELEX 62011CJ0139). The Montreal Convention's 2-year limit does not apply. Whose law applies (the court's or the contract's) is not stated in the ruling; a ticket's governing-law clause might change it (unverified). Whether airlines honour claims past the legal limit is unverified. In the Netherlands, Austria and Belgium a complaint to the airline does not necessarily pause the limit (secondary)."
+        },
+        {
+          "applies_to": "all",
+          "applies_from": "2027-10-23",
+          "value": { "amount": 9, "unit": "months", "counted_from": "the actual date of departure on the ticket" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj/eng",
+          "note": "Regulation (EU) 2026/2202: 'Requests for compensation under this Article shall be submitted by the passenger within nine months of the actual date of departure indicated on the passenger's ticket.' Applies from 23 October 2027."
+        },
+        {
+          "applies_to": "IE",
+          "value": { "amount": 6, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "unverified",
+          "source_url": "https://www.irishstatutebook.ie/eli/1957/act/6/section/11/enacted/en/html",
+          "note": "The statute gives six years for contract claims (verified). Whether Irish courts use it for EU261 claims is unverified."
+        },
+        {
+          "applies_to": "DE",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the end of the calendar year of the flight" },
+          "status": "verified",
+          "source_url": "https://www.gesetze-im-internet.de/bgb/__195.html",
+          "note": "BGB §195 (three years) and §199(1) (starts at the end of the year the claim arose): https://www.gesetze-im-internet.de/bgb/__199.html"
+        },
+        {
+          "applies_to": "FR",
+          "value": { "amount": 5, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.delaypaid.com/en/knowledge/limitation-periods-by-country",
+          "note": "Non-official source."
+        },
+        {
+          "applies_to": "ES",
+          "value": { "amount": 5, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.delaypaid.com/en/knowledge/limitation-periods-by-country",
+          "note": "Non-official source."
+        },
+        {
+          "applies_to": "IT",
+          "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://apps.dirittopratico.it/sentenza/cassazione/roma/2024/4427.html",
+          "note": "Unsettled: 2 or 10 years. Plan on 2. Court of Cassation ruling 4427/2024, read on a non-official site."
+        },
+        {
+          "applies_to": "NL",
+          "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.vertraging-vlucht.nl/verjaring-vluchtclaim",
+          "note": "Unsettled: 2 or 5 years. Plan on 2. Non-official source."
+        },
+        {
+          "applies_to": "BE",
+          "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight", "flights_after": "2023-12-21" },
+          "status": "secondary",
+          "source_url": "https://www.athenalaw.be/node/60",
+          "note": "Two years for flights after 21 December 2023. How the change applies to older flights is unverified. Also cited: https://www.rdc-tbh.be"
+        },
+        {
+          "applies_to": "BE",
+          "value": { "amount": 1, "unit": "years", "counted_from": "the date of the flight", "flights_on_or_before": "2023-12-21" },
+          "status": "secondary",
+          "source_url": "https://www.athenalaw.be/node/60",
+          "note": "One year for older flights. Plan on 1 for them. The transition is unverified."
+        },
+        {
+          "applies_to": "PL",
+          "value": { "amount": 1, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "unverified",
+          "source_url": "https://www.sn.pl",
+          "note": "Reported as confirmed by Supreme Court resolution III CZP 111/16. The ruling could not be opened on sn.pl to check."
+        },
+        {
+          "applies_to": "AT",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.flugzuspaet.at",
+          "note": "Unsettled: 3 or 30 years. Plan on 3. Official legal database (not checked): https://www.ris.bka.gv.at"
+        },
+        {
+          "applies_to": "PT",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.atrasodevoo.pt",
+          "note": "No settled period; non-official sites say 3."
+        },
+        {
+          "applies_to": "GR",
+          "value": { "amount": 2, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.airtravelrights.com",
+          "note": "Unsettled: 2 or 20 years. Plan on 2. Non-official source."
+        },
+        {
+          "applies_to": "DK",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "unverified",
+          "source_url": "https://www.retsinformation.dk",
+          "note": "Reported as the statutory period; neither the statute text nor its use for EU261 claims was checked."
+        },
+        {
+          "applies_to": "SE",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "unverified",
+          "source_url": "https://www.riksdagen.se",
+          "note": "The general period is 10 years; sites say 3. Plan on 3. Not checked against the statute."
+        },
+        {
+          "applies_to": "CZ",
+          "value": { "amount": 3, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.claimcloud.cz",
+          "note": "Non-official source."
+        },
+        {
+          "applies_to": "HU",
+          "value": { "amount": 5, "unit": "years", "counted_from": "the date of the flight" },
+          "status": "secondary",
+          "source_url": "https://www.jaratkeses.hu",
+          "note": "Non-official source."
+        },
+        {
+          "applies_to": "FI",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        },
+        {
+          "applies_to": "RO",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        },
+        {
+          "applies_to": "NO",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        },
+        {
+          "applies_to": "CH",
+          "value": null,
+          "status": "unverified",
+          "source_url": "https://www.bazl.admin.ch/en/airpassengerrights",
+          "note": "The Swiss FOCA confirms the regulation applies but gives no time limit."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "No reply deadline before 23 October 2027. No airline's own committed reply window has been checked."
+        },
+        {
+          "applies_to": "all",
+          "applies_from": "2027-10-23",
+          "value": { "amount": 30, "unit": "calendar days", "counted_from": "receipt of the request", "rule": "pay the compensation or explain why not" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2026/2202/oj/eng",
+          "note": "Regulation (EU) 2026/2202. The airline must also acknowledge the request at once on a durable medium."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "The 8-week wait before ADR is a UK rule. Waits and ADR bodies in other countries are unverified."
+      }
+    },
+    {
+      "id": "uk_rail_delay_repay",
+      "name": "UK rail: Delay Repay",
+      "mode": "rail",
+      "scope": "v1",
+      "status": "secondary",
+      "source_url": "https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/",
+      "eligibility": [
+        {
+          "value": "Each train company runs its own compensation scheme, set out in its Passenger's Charter. Most use Delay Repay.",
+          "status": "verified",
+          "source_url": "https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/",
+          "note": "The operator's own scheme page decides the exact rules."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": { "event": "arrival_delay", "min_minutes_options": [15, 30], "rule": "the operator's scheme sets which" },
+          "status": "secondary",
+          "source_url": "https://www.citizensadvice.org.uk/consumer/holiday-cancellations-and-compensation/getting-a-refund-for-a-cancelled-or-delayed-train/",
+          "note": "Citizens Advice: usual Delay Repay starts at 30 minutes; some companies pay from 15 minutes (Delay Repay 15)."
+        }
+      ],
+      "compensation": [
+        {
+          "value": { "percent_of_fare_min": 25, "percent_of_fare_max": 100 },
+          "status": "secondary",
+          "source_url": "https://www.citizensadvice.org.uk/consumer/holiday-cancellations-and-compensation/getting-a-refund-for-a-cancelled-or-delayed-train/",
+          "note": "Citizens Advice gives the steps as 25% at 15-29 minutes (Delay Repay 15), 50% at 30-59 minutes and a full refund at 60 minutes or more. Each operator's scheme decides."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 28, "unit": "days", "counted_from": "the journey", "rule": "usual; some operators allow longer" },
+          "status": "secondary",
+          "source_url": "https://www.citizensadvice.org.uk/consumer/holiday-cancellations-and-compensation/getting-a-refund-for-a-cancelled-or-delayed-train/",
+          "note": "Citizens Advice: 'You should try to claim within 28 days, but some train companies allow longer.'"
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "ADR for UK rail is not covered in this version."
+      }
+    },
+    {
+      "id": "eu_rail_2021_782",
+      "name": "EU rail: Regulation (EU) 2021/782, plus Eurostar",
+      "mode": "rail",
+      "scope": "v1",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+      "eligibility": [
+        {
+          "value": "Rail journeys in the EU under Regulation (EU) 2021/782, where the passenger has not been refunded for the delayed journey.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(1)."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": { "event": "arrival_delay", "min_minutes": 60 },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(1)."
+        }
+      ],
+      "compensation": [
+        {
+          "value": [
+            { "percent_of_fare": 25, "delay_minutes_min": 60, "delay_minutes_max": 119 },
+            { "percent_of_fare": 50, "delay_minutes_min": 120 }
+          ],
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 19(1): the minimum compensation. Operators may pay more."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 3, "unit": "months", "counted_from": "the incident" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 28: a complaint 'shall be submitted within three months of the incident'. Austria's passenger rights agency says the same: https://en.apf.gv.at/bahn-fristen"
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 1, "unit": "months", "counted_from": "receipt of the complaint", "rule": "a reasoned reply, or in justified cases notice that a reply will come within 3 months of receipt" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R0782",
+          "note": "Article 28."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "Not covered in this version."
+      },
+      "operators": [
+        {
+          "name": "Eurostar",
+          "claim_route": "Manage your booking on eurostar.com, after waiting 24 hours from arrival; connecting journeys through the contact form.",
+          "claim_window": { "amount": 3, "unit": "months", "counted_from": "the date the train was delayed" },
+          "compensation_cash": [
+            { "percent_of_leg": 25, "delay_minutes_min": 60, "delay_minutes_max": 119 },
+            { "percent_of_leg": 50, "delay_minutes_min": 120 }
+          ],
+          "reply_window": null,
+          "status": "verified",
+          "source_url": "https://www.eurostar.com/uk-en/travel-info/service-information/claiming-compensation",
+          "note": "Read on the 'Train delayed' tab of the page. The page also offers higher e-voucher rates; those are not in this file."
+        }
+      ]
+    },
+    {
+      "id": "ferry_1177_2010",
+      "name": "Ferries: Regulation (EU) No 1177/2010, retained in the UK",
+      "mode": "ferry",
+      "scope": "beta",
+      "status": "verified",
+      "source_url": "https://www.legislation.gov.uk/eur/2010/1177",
+      "eligibility": [
+        {
+          "value": "Sea and inland waterway passenger services covered by Regulation 1177/2010 (UK retained version and EU version).",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/2",
+          "note": "EU version: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32010R1177 (not read for this file)."
+        },
+        {
+          "value": "Excludes small ships: ships certified for up to 12 passengers, ships with a crew of three or fewer, or services under 500 metres one way.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/2",
+          "note": "Article 2(2)."
+        },
+        {
+          "value": "No compensation when the delay or cancellation is caused by weather endangering safe operation, or by extraordinary circumstances that could not have been avoided.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/20",
+          "note": "Article 20(4)."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": [
+            { "event": "arrival_delay", "journey_hours_max": 4, "min_minutes": 60 },
+            { "event": "arrival_delay", "journey_hours_min": 4, "journey_hours_max": 8, "min_minutes": 120 },
+            { "event": "arrival_delay", "journey_hours_min": 8, "journey_hours_max": 24, "min_minutes": 180 },
+            { "event": "arrival_delay", "journey_hours_min": 24, "min_minutes": 360 }
+          ],
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/19",
+          "note": "Article 19(1)."
+        }
+      ],
+      "compensation": [
+        {
+          "value": { "percent_of_fare_at_threshold": 25, "percent_of_fare_at_double_threshold": 50 },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/19",
+          "note": "Article 19(1): 25% at the threshold delay, 50% when the delay is more than double it."
+        },
+        {
+          "value": { "uk_carrier_may_refuse_payments_under": { "amount": 5, "currency": "GBP" } },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/19",
+          "note": "Article 19(6), UK version: carriers may set a minimum below which no compensation is paid; it may not exceed GBP 5. The EU version's threshold was not checked."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 2, "unit": "months", "counted_from": "the date the service was performed" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/24",
+          "note": "Article 24(2): the complaint to the carrier."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 1, "unit": "months", "counted_from": "receipt of the complaint", "rule": "say whether the complaint is upheld, rejected or still being considered; final reply within 2 months of receipt" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2010/1177/article/24",
+          "note": "Article 24(2)."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "Not covered in this version."
+      },
+      "operators": [
+        {
+          "name": "P&O Ferries",
+          "claim_route": "Care Team: email complaint@poferries.com, the contact form's 'Post-travel/Complaint' option, or post to P&O Ferries, Maybrook House, Queen's Gardens, Dover CT17 9AH.",
+          "reply_window": { "aim_days": 14, "max_days": 28 },
+          "status": "verified",
+          "source_url": "https://www.poferries.com/en/terms-and-conditions/complaints-policy",
+          "note": "Complaints policy, section 4. Contact form: https://www.poferries.com/en/account/contact-us"
+        },
+        {
+          "name": "Stena Line",
+          "claim_route": "Contact form, choosing 'Claim' as the nature of query.",
+          "reply_window": null,
+          "status": "verified",
+          "source_url": "https://www.stenaline.co.uk/customer-service/contact-us",
+          "note": null
+        },
+        {
+          "name": "Brittany Ferries",
+          "claim_route": "Feedback form or email.",
+          "reply_window": null,
+          "status": "secondary",
+          "source_url": "https://www.consumerprotection.org.uk/complain-brittany-ferries",
+          "note": "Non-official source; the operator's own page was not checked."
+        },
+        {
+          "name": "DFDS",
+          "claim_route": null,
+          "reply_window": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not read."
+        },
+        {
+          "name": "Irish Ferries",
+          "claim_route": null,
+          "reply_window": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not read."
+        }
+      ]
+    },
+    {
+      "id": "coach_181_2011",
+      "name": "Coaches: Regulation (EU) No 181/2011, retained in the UK",
+      "mode": "coach",
+      "scope": "beta",
+      "status": "verified",
+      "source_url": "https://www.legislation.gov.uk/eur/2011/181",
+      "eligibility": [
+        {
+          "value": "Regular coach services where the scheduled distance is 250 km or more.",
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2011/181/article/2",
+          "note": "Article 2(1). Some articles, including complaints (Articles 24-28), also apply to shorter services (Article 2(2)). EU overview: https://europa.eu/youreurope/citizens/travel/passenger-rights/bus-and-coach/index_en.htm"
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": [
+            { "event": "departure_delay", "min_minutes_over": 120 },
+            { "event": "cancellation" },
+            { "event": "overbooking" }
+          ],
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2011/181/article/19",
+          "note": "Article 19(1): delay in departure of more than 120 minutes."
+        }
+      ],
+      "compensation": [
+        {
+          "value": { "percent_of_fare": 50, "condition": "the carrier did not offer the choice of continuing, re-routing or a refund", "in_addition_to": "reimbursement" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2011/181/article/19",
+          "note": "Article 19(2)."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 3, "unit": "months", "counted_from": "the date the service was performed" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2011/181/article/27",
+          "note": "Article 27: the complaint to the carrier."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": { "amount": 1, "unit": "months", "counted_from": "receipt of the complaint", "rule": "say whether the complaint is upheld, rejected or still being considered; final reply within 3 months of receipt" },
+          "status": "verified",
+          "source_url": "https://www.legislation.gov.uk/eur/2011/181/article/27",
+          "note": "Article 27."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "Not covered in this version."
+      },
+      "operators": [
+        {
+          "name": "FlixBus",
+          "claim_route": "Contact form at the bottom of the delays and cancellations page: https://support.flixbus.com/global/en/delays-and-cancellations",
+          "claim_window": { "amount": 3, "unit": "months", "counted_from": "the booked travel date" },
+          "reply_window": null,
+          "status": "verified",
+          "source_url": "https://support.flixbus.com/global/en/submit-complaint",
+          "note": null
+        },
+        {
+          "name": "Megabus",
+          "claim_route": null,
+          "reply_window": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Reported routes are a web form, phone or email; the operator's site refused automated reading, so not checked."
+        },
+        {
+          "name": "National Express",
+          "claim_route": null,
+          "reply_window": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not checked."
+        }
+      ]
+    },
+    {
+      "id": "montreal_convention",
+      "name": "Montreal Convention 1999 (for reference)",
+      "mode": "flight",
+      "scope": "out_of_scope_v1",
+      "status": "verified",
+      "source_url": "https://eur-lex.europa.eu/eli/convention/2001/539/oj/eng",
+      "eligibility": [
+        {
+          "value": "Damages for international carriage by air. It does not apply to EU261 compensation, and its 2-year limit does not apply to EU261 claims.",
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/C/2024/5687/oj/eng",
+          "note": "Commission guidelines, section 9.2. Bags, hotels and points are planned for v2."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "No fixed delay threshold in this file."
+        }
+      ],
+      "compensation": [
+        {
+          "value": { "baggage_limit": { "amount": 1519, "unit": "SDR" }, "effective_from": "2024-12-28" },
+          "status": "verified",
+          "source_url": "https://www.icao.int/sites/default/files/secretariat/legal/LEB%20Treaty%20Collection%20Documents/2024_Revised_Limits_of_Liability_Under_the_Montreal_Convention_of_1999_en.pdf",
+          "note": "Article 22(2), revised limit from 28 December 2024."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "court_action",
+          "value": { "amount": 2, "unit": "years", "counted_from": "arrival at the destination, or when the aircraft ought to have arrived" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/convention/2001/539/oj/eng",
+          "note": "Article 35."
+        },
+        {
+          "applies_to": "baggage_damage",
+          "value": { "amount": 7, "unit": "days", "counted_from": "receipt of the baggage" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/convention/2001/539/oj/eng",
+          "note": "Article 31(2): complaint to the carrier."
+        },
+        {
+          "applies_to": "baggage_delay",
+          "value": { "amount": 21, "unit": "days", "counted_from": "the date the baggage was placed at the passenger's disposal" },
+          "status": "verified",
+          "source_url": "https://eur-lex.europa.eu/eli/convention/2001/539/oj/eng",
+          "note": "Article 31(2): complaint to the carrier."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "Not covered."
+      }
+    },
+    {
+      "id": "us_dot",
+      "name": "United States: DOT rules (for reference)",
+      "mode": "flight",
+      "scope": "out_of_scope_v1",
+      "status": "unverified",
+      "source_url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.6",
+      "eligibility": [
+        {
+          "value": "A full refund is due when a flight is cancelled or significantly delayed or changed and the passenger does not travel or accept an alternative. Refunds are automatic.",
+          "status": "verified",
+          "source_url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.6",
+          "note": "14 CFR 260.6(a)(2), 'Automatic refunds'."
+        },
+        {
+          "value": "US federal courts will not enforce EU261 claims.",
+          "status": "secondary",
+          "source_url": "https://law.justia.com/cases/federal/appellate-courts/ca7/13-3521/13-3521-2015-04-10.html",
+          "note": "US Court of Appeals, 7th Circuit, No. 13-3521 (2015), read on a non-official site."
+        }
+      ],
+      "delay_thresholds": [
+        {
+          "value": [
+            { "event": "significant_change", "itinerary": "domestic", "min_minutes": 180 },
+            { "event": "significant_change", "itinerary": "international", "min_minutes": 360 }
+          ],
+          "status": "verified",
+          "source_url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260/section-260.2",
+          "note": "14 CFR 260.2, 'significantly delayed or changed flight'."
+        }
+      ],
+      "compensation": [
+        {
+          "value": { "delay_compensation": "none" },
+          "status": "unverified",
+          "source_url": "https://www.federalregister.gov/documents/2025/11/17/2025-20042/airline-passenger-rights-withdrawal",
+          "note": "DOT withdrew its proposal on compensation for flight disruptions (published 17 November 2025). DOT's own statement that there is no delay compensation was not read: https://www.transportation.gov/briefing-room/what-airline-passengers-need-know-about-dots-automatic-refund-rule"
+        },
+        {
+          "value": { "denied_boarding_caps": [ { "amount": 1075, "currency": "USD" }, { "amount": 2150, "currency": "USD" } ], "enforced_from": "2025-03-20" },
+          "status": "verified",
+          "source_url": "https://www.federalregister.gov/documents/2025/02/20/2025-02814/periodic-revisions-to-denied-boarding-compensation-and-domestic-baggage-liability-limits",
+          "note": "Caps raised from USD 775 and 1,550; enforcement from 20 March 2025. The matching rates (200% and 400% of the fare) were not checked against 14 CFR 250.5."
+        }
+      ],
+      "claim_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Refunds are automatic; no passenger deadline was found."
+        }
+      ],
+      "carrier_reply_windows": [
+        {
+          "applies_to": "all",
+          "value": null,
+          "status": "unverified",
+          "source_url": null,
+          "note": "Not known."
+        }
+      ],
+      "adr": {
+        "value": null,
+        "status": "unverified",
+        "source_url": null,
+        "note": "Not covered."
+      }
+    }
+  ]
+}
