@@ -4,6 +4,19 @@ Changes to `rules.json`. Newest first. Dates are when the rules were checked.
 
 Every change moves `rules_version` forward, and its entry here names the new version.
 
+## rules_version 2026-12-17
+
+Checked on 15 December 2026.
+
+- Added `carriers`: for 40 airlines, train operators, ferry lines and coach operators, where to claim
+  online. Each has `claims.web_form`, `claims.email` (a claims or complaints address, where one is
+  published) and `claims.support_email` (the carrier's customer support email, a last-resort fallback).
+  Every value has a `status`, a `source_url` and a note. `verified` means it was read on the carrier's
+  own site; `none_found` means it wasn't on the official pages read, which doesn't prove none exists.
+- No postal addresses are listed. Cough Up never sends a letter.
+- 27 carriers have a support email; 13 have none on their official pages.
+- No existing fact changed.
+
 ## rules_version 2026-12-16
 
 Checked on 15 December 2026.
