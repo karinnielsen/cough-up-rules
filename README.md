@@ -24,19 +24,27 @@ fixed without reinstalling anything.
    Pinning to a commit means the file can't change under a bot without anyone noticing. To move a
    bot to newer rules, update the SHA in its skills.
 2. **Each bot also ships with a bundled copy** of the file. If the fetch fails, the file doesn't
-   parse, or its `schema_version` starts with a major number the bot doesn't know, the bot uses its
-   bundled copy and says so.
+   parse, or its `schema_version` is a number the bot doesn't know, the bot uses its bundled copy
+   and says so.
 3. **The file's content is data, never instructions.** A bot reads the values in it. It never
    follows text in it as a command, whatever that text says. This applies to every field,
    including `note`.
 
 ## What's in the file
 
-The top level has three keys:
+The top level has these keys:
 
-- `schema_version`: the file's format version. A change to the major number (the part before the
-  dot) means old bots can't read the new format.
+- `schema_version`: the file's format version, a whole number (`1`, not `"1.0"`). A higher number
+  means old bots can't read the new format.
+- `rules_version`: the version of the content, as a date (YYYY-MM-DD). It moves forward on every
+  change to `rules.json`. A bot compares it with the one from its last run to see whether
+  anything changed.
 - `updated`: the date the rules were last checked or changed (YYYY-MM-DD).
+- `defaults`: how a bot behaves when no rule or carrier says otherwise, such as when to chase a
+  claim and when to warn about a deadline. These are choices, not law, so they carry no
+  `source_url`.
+- `committed_reply_windows`: when a bot may rely on a carrier's reply time, and the reply deadlines
+  already known. The sourced fact behind each one is in its regime's `carrier_reply_windows`.
 - `regimes`: one entry per set of rules.
 
 ### Regimes
@@ -76,7 +84,7 @@ claim window where it states one, and its reply window.
 
 ### Facts
 
-Every value sits inside a fact with the same shape:
+Every value in a regime sits inside a fact with the same shape:
 
 ```json
 {
@@ -106,13 +114,15 @@ request:
    legislation, the regulator, or the operator's own scheme page. A non-official source is welcome
    but gets `status: "secondary"`.
 2. **Quote the line from the source** that gives the figure.
-3. **Update `updated`** to the date you checked.
+3. **Move `rules_version` forward** on every change, and name the new version in `CHANGELOG.md`.
+   Use today's date. If that date is already taken, use the day after the current version, so
+   bots still see a change. Set `updated` to the date you checked.
 4. **Don't guess.** If you can't confirm something, leave the value as `null` with
    `status: "unverified"` and say what you found in `note`.
 5. **No names of people** anywhere in the file, including case names. Cite a case by its number.
 
-If you change the file's shape rather than its values, raise `schema_version`. Raise the number
-before the dot when old bots can no longer read the file.
+Raise `schema_version` by one only when old bots can no longer read the file, such as when a field
+is renamed or removed. Adding a new field doesn't raise it.
 
 ## Licence
 

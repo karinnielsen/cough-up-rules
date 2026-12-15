@@ -1,6 +1,26 @@
 {
-  "schema_version": "1.0",
+  "schema_version": 1,
+  "rules_version": "2026-12-15",
   "updated": "2026-12-15",
+  "defaults": {
+    "chase_days_if_no_committed_window": [14, 28],
+    "chase_default_status": "proposed default, used only when the carrier states no reply window",
+    "max_chasers_per_claim": 2,
+    "max_chasers_note": "proposed cap matching the day-14 and day-28 defaults; after that, escalate. Not from a source.",
+    "proposed": true,
+    "deadline_warnings_days_before_safe_date": [30, 7],
+    "deadline_warnings_days_before_28_day_rail_window": [7],
+    "auto_send_default": false,
+    "currency_rule": "Claim in the scheme's currency. Show the user's currency alongside only as an approximate conversion; no exchange-rate source is documented.",
+    "deadline_warnings_note": "Set only for trips the user chooses to claim; skip any date already passed.",
+    "auto_send_scope": "Off unless the user switches it on in chat. Covers only the first claim email for a trip the user confirmed, to a claims address listed for that carrier in these rules. Never chasers, replies, forms, bank details, ID uploads, ADR referrals or hand-offs."
+  },
+  "committed_reply_windows": {
+    "note": "Use a reply window only when the carrier states or commits to it (in an acknowledgement, auto-reply or published policy). Record the exact words and where they came from. If none is stated, use defaults.chase_days_if_no_committed_window.",
+    "known": [
+      { "scheme": "EU 2026/2202", "days": 30, "applies_from": "2027-10-23", "note": "Legal deadline for airlines to answer; not in force yet" }
+    ]
+  },
   "regimes": [
     {
       "id": "uk261",

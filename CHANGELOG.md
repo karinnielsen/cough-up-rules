@@ -2,6 +2,17 @@
 
 Changes to `rules.json`. Newest first. Dates are when the rules were checked.
 
+Every change moves `rules_version` forward, and its entry here names the new version.
+
+## rules_version 2026-12-15
+
+- Added `rules_version`, a date that bots compare between runs to see whether the rules changed.
+- `schema_version` is now the whole number `1`, not the text `"1.0"`.
+- Added `defaults`: when to chase a claim, when to warn about a deadline, and that sending without
+  asking is off.
+- Added `committed_reply_windows`: when a bot may rely on a carrier's reply time.
+- No existing fact changed.
+
 ## 1.0 (15 December 2026)
 
 First version.
