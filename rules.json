@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "rules_version": "2026-12-16",
+  "rules_version": "2026-12-17",
   "updated": "2026-12-15",
   "defaults": {
     "chase_days_if_no_committed_window": [14, 28],
@@ -936,5 +936,1333 @@
         "note": "Not covered."
       }
     }
-  ]
+  ],
+  "carriers": {
+    "ba": {
+      "name": "British Airways",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.britishairways.com/travel/feedbackclaims/public/en_gb",
+          "status": "verified",
+          "source_url": "https://www.britishairways.com/content/information/help-and-contacts/complaints-and-claims",
+          "note": "Feedback and Claims Portal; choose 'Delays, cancellations and diversions'. Existing cases are updated in the same portal; BA asks you not to open a second case.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No customer support email on BA's official contact pages; customer relations use the online form."
+        }
+      }
+    },
+    "easyjet": {
+      "name": "easyJet",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.easyjet.com/claim/en/eu261",
+          "status": "verified",
+          "source_url": "https://www.easyjet.com/en/help/boarding-and-flying/delays-and-cancellations",
+          "note": "Compensation Claims Portal (EC261). Needs booking reference, flight number (digits only), date, airports.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No customer support email on easyJet's official pages read."
+        }
+      }
+    },
+    "ryanair": {
+      "name": "Ryanair",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.ryanair.com/gb/en/myryanair/requests/new/eu-261",
+          "status": "verified",
+          "source_url": "https://help.ryanair.com/hc/en-cy/articles/12891665589009-Applying-for-Compensation",
+          "note": "Needs a myRyanair login. Help Centre also says claims via claims management companies are handled separately: https://help.ryanair.com/hc/en-ie/articles/12890736320529-Claims-Management-Companies",
+          "load_check": {
+            "curl": "200",
+            "webfetch": false,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "Ryanair publishes no claims email; it uses the web form."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "consultas@ryanair.com",
+          "status": "verified",
+          "source_url": "https://help.ryanair.com/hc/es-es/articles/12893298267665-Enviar-una-consulta-reclamaci%C3%B3n-por-correo-electr%C3%B3nico",
+          "note": "Spanish-language query address on Ryanair's own help centre; Ryanair says claims go through its web form, so use only as the fallback."
+        }
+      }
+    },
+    "jet2": {
+      "name": "Jet2",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.jet2.com/en/delays-and-cancellations",
+          "status": "verified",
+          "source_url": "https://www.jet2.com/en/delays-and-cancellations",
+          "note": "Claim page leads to the form at https://app.jet2.com/en/delays-and-disruptions-form (up to 8 passengers on the same booking). Jet2 says it aims to respond within 28 days.",
+          "load_check": {
+            "curl": "000",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No support email on Jet2's official pages read."
+        }
+      }
+    },
+    "vueling": {
+      "name": "Vueling",
+      "mode": "flight",
+      "regime_ids": [
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.vueling.com/en/customer-services/assistants/compensation",
+          "status": "unverified",
+          "source_url": "https://help.vueling.com/hc/en-gb/articles/19798807271441-Claim-and-refunds",
+          "note": "URL came from search results; curl got 403 and WebFetch failed. Help Centre (loads) says compensation requests for delay/cancellation/overbooking are made via Vueling's chat assistant.",
+          "load_check": {
+            "curl": "403",
+            "webfetch": false,
+            "loads": false
+          }
+        },
+        "email": {
+          "value": "contact.us@vueling.com",
+          "status": "verified",
+          "source_url": "https://help.vueling.com/hc/es/articles/53657285612177--C%C3%B3mo-funciona-el-Servicio-de-Atenci%C3%B3n-al-cliente-de-Vueling",
+          "note": "General customer service email named on the official Spanish help page; not specifically a claims channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "contact.us@vueling.com",
+          "status": "verified",
+          "source_url": "https://help.vueling.com/hc/es/articles/53657285612177--C%C3%B3mo-funciona-el-Servicio-de-Atenci%C3%B3n-al-cliente-de-Vueling",
+          "note": "On Vueling's own customer service help page."
+        }
+      }
+    },
+    "iberia": {
+      "name": "Iberia",
+      "mode": "flight",
+      "regime_ids": [
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.iberia.com/do/claims/flight-disruptions/",
+          "status": "verified",
+          "source_url": "https://www.iberia.com/es/reclamaciones-justificantes/",
+          "note": "Pick Cancelled / Delayed flight to open the claim form. Iberia says it aims to reply within 7 business days. curl got 403 (bot block); WebFetch loaded it.",
+          "load_check": {
+            "curl": "403",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read. (info@iberia.es appears only on the legal-notice page.)"
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No support email on Iberia's official pages read."
+        }
+      }
+    },
+    "lufthansa": {
+      "name": "Lufthansa",
+      "mode": "flight",
+      "regime_ids": [
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.lufthansa.com/xx/en/common/fast-compensation",
+          "status": "unverified",
+          "source_url": "https://www.lufthansa.com/us/en/flight-disruptions",
+          "note": "Fast Compensation page came from search results; curl got 403 and WebFetch failed. The flight-disruptions page (loads) has a Compensation tab pointing to it.",
+          "load_check": {
+            "curl": "403",
+            "webfetch": false,
+            "loads": false
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "Only an imprint address on Lufthansa's site; not a support channel."
+        }
+      }
+    },
+    "klm": {
+      "name": "KLM",
+      "mode": "flight",
+      "regime_ids": [
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.klm.nl/en/claim?CallerCountryCode=NL",
+          "status": "verified",
+          "source_url": "https://www.klm.nl/en/claim?CallerCountryCode=NL",
+          "note": "'Make a request' flow: log in or find a booking. Loaded through WebFetch with ?CallerCountryCode=NL; curl timed out.",
+          "load_check": {
+            "curl": "000",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "Only a media relations address on KLM's site; not a support channel."
+        }
+      }
+    },
+    "air_france": {
+      "name": "Air France",
+      "mode": "flight",
+      "regime_ids": [
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://wwws.airfrance.fr/en/claim",
+          "status": "unverified",
+          "source_url": "https://wwws.airfrance.fr/contact",
+          "note": "URL came from search results; curl timed out and WebFetch failed. The French contact page (loads) says claims are made, changed and tracked online.",
+          "load_check": {
+            "curl": "000",
+            "webfetch": false,
+            "loads": false
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "mail.customersupport@airfrance.fr",
+          "status": "verified",
+          "source_url": "https://wwws.airfrance.co.uk/information/offres/travel-alternatives",
+          "note": "On Air France's own travel-alternatives page; general customer support."
+        }
+      }
+    },
+    "tui_airways": {
+      "name": "TUI Airways",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.tui.co.uk/destinations/contact-us/flight-delays",
+          "status": "verified",
+          "source_url": "https://www.tui.co.uk/destinations/faq/airport-flights-and-luggage/feedback-on-your-flight-and-airport-experience/how-do-i-claim-my-flight-delay-compensation",
+          "note": "Delayed Flight online form, linked from the 'How do I claim' FAQ. Only for TUI flights (TOM, OR, BY, BLX). TUI says to expect a response within 56 days. Form link read from the FAQ page's links; the form page itself was not opened.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": false,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "holidayfeedback@tui.co.uk",
+          "status": "verified",
+          "source_url": "https://www.tui.co.uk/destinations/faq/contact-us/feedback-and-complaints/i-need-to-send-in-photo-video-evidence-of-my-recent-holiday-where-do-i-send-it",
+          "note": "On TUI's own feedback and complaints page (holiday feedback address)."
+        }
+      }
+    },
+    "wizz_air": {
+      "name": "Wizz Air",
+      "mode": "flight",
+      "regime_ids": [
+        "uk261",
+        "eu261"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.wizzair.com/en-gb/help-centre/my-wizz-account/claims-and-compensation/claim-submission",
+          "status": "verified",
+          "source_url": "https://www.wizzair.com/en-gb/help-centre/my-wizz-account/claims-and-compensation/claim-submission",
+          "note": "Claim form via the Help Centre / WIZZ Account (login). Wizz aims to process within 30 days; duplicate claims are merged. UK ADR body: AviationADR.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email; the only email on the contact page is for special assistance."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "Only info@wizzair.com on the company details page, which is not a support channel."
+        }
+      }
+    },
+    "eurostar": {
+      "name": "Eurostar",
+      "mode": "rail",
+      "regime_ids": [
+        "eu_rail_2021_782"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.eurostar.com/uk-en/travel-info/service-information/claiming-compensation",
+          "status": "verified",
+          "source_url": "https://www.eurostar.com/uk-en/travel-info/service-information/claiming-compensation",
+          "note": "Main route is Manage your booking (wait 24h, 3-month window). Fallback form: https://compensation.eurostar.com/ (loaded).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email found on the official pages read."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "contact@eurostar.com",
+          "status": "verified",
+          "source_url": "https://www.eurostar.com/uk-en/legal-information",
+          "note": "The contact address on Eurostar's own legal information page."
+        }
+      }
+    },
+    "gwr": {
+      "name": "Great Western Railway (GWR)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.gwr.com/",
+          "status": "verified",
+          "source_url": "https://www.gwr.com/help-and-support/refunds-and-compensation/delay-repay",
+          "note": "Online Delay Repay portal (login or register).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post. customer.relations@nationalrail.co.uk (National Rail Customer Relations) appears in the Passenger Charter as a fallback; it is not GWR's."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "gwr.feedback@gwr.com",
+          "status": "verified",
+          "source_url": "https://www.gwr.com/-/media/gwr-sc-website/files/help-and-support/making-a-complaint/GWR-Complaints-Handling-Procedure-April-2023.pdf",
+          "note": "On GWR's own making-a-complaint document."
+        }
+      }
+    },
+    "avanti_west_coast": {
+      "name": "Avanti West Coast",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.avantiwestcoast.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.avantiwestcoast.co.uk/help-and-support/delay-repay",
+          "note": "Online portal (register or log in). Claim within 28 days.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customer.resolutions@avantiwestcoast.co.uk",
+          "status": "verified",
+          "source_url": "https://www.avantiwestcoast.co.uk/-/media/avanti-pdfs/avanti-policies/2026/passenger-charter-2026.pdf",
+          "note": "On Avanti's own complaints policy document."
+        }
+      }
+    },
+    "lner": {
+      "name": "LNER",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.lner.co.uk/delayrepayV2/",
+          "status": "verified",
+          "source_url": "https://www.lner.co.uk/support/delay-repay/",
+          "note": "Online form; also One-Click Delay Repay by email link for opted-in direct bookings. Claim within 28 days.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No LNER support email found on its own pages read."
+        }
+      }
+    },
+    "crosscountry": {
+      "name": "CrossCountry",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.crosscountrytrains.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.crosscountrytrains.co.uk/help-support/delay-repay",
+          "note": "Online portal (register or log in).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "contactus@crosscountrytrains.co.uk",
+          "status": "verified",
+          "source_url": "https://www.crosscountrytrains.co.uk/help-support/faqs/during-your-journey/how-can-i-make-a-comment-complaint-or-suggestion",
+          "note": "General customer relations email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "contactus@crosscountrytrains.co.uk",
+          "status": "verified",
+          "source_url": "https://www.crosscountrytrains.co.uk/help-support/faqs/during-your-journey/how-can-i-make-a-comment-complaint-or-suggestion",
+          "note": "On CrossCountry's own contact page."
+        }
+      }
+    },
+    "south_western_railway": {
+      "name": "South Western Railway",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.southwesternrailway.com/",
+          "status": "verified",
+          "source_url": "https://www.southwesternrailway.com/contact-and-help/delay-repay",
+          "note": "Online portal (register first). Paper form is downloadable or at stations.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": false,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No support email on SWR's own pages read."
+        }
+      }
+    },
+    "southern": {
+      "name": "Southern (GTR)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.southernrailway.com/",
+          "status": "verified",
+          "source_url": "https://www.southernrailway.com/help-and-support/delay-repay-compensation",
+          "note": "Online or by post within 28 days; GTR replies within 20 working days.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "comments@southernrailway.com",
+          "status": "verified",
+          "source_url": "https://www.southernrailway.com/-/media/gtr/files/complaints_handling_procedure.pdf",
+          "note": "On Southern's own complaints handling document."
+        }
+      }
+    },
+    "thameslink": {
+      "name": "Thameslink (GTR)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.thameslinkrailway.com/",
+          "status": "verified",
+          "source_url": "https://delayrepay.thameslinkrailway.com/",
+          "note": "Operator portal loads; policy page on thameslinkrailway.com not read.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerservices@thameslinkrailway.com",
+          "status": "verified",
+          "source_url": "https://www.thameslinkrailway.com/-/media/gtr/files/complaints_handling_procedure.pdf",
+          "note": "On Thameslink's own complaints handling document."
+        }
+      }
+    },
+    "great_northern": {
+      "name": "Great Northern (GTR)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.greatnorthernrail.com/",
+          "status": "verified",
+          "source_url": "https://delayrepay.greatnorthernrail.com/",
+          "note": "Operator portal loads; policy page on greatnorthernrail.com not read.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerservices@greatnorthernrail.com",
+          "status": "verified",
+          "source_url": "https://www.greatnorthernrail.com/-/media/gtr/files/complaints_handling_procedure.pdf",
+          "note": "On Great Northern's own complaints handling document."
+        }
+      }
+    },
+    "gatwick_express": {
+      "name": "Gatwick Express (GTR)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.gatwickexpress.com/",
+          "status": "verified",
+          "source_url": "https://delayrepay.gatwickexpress.com/",
+          "note": "Operator portal loads; policy page on gatwickexpress.com not read.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerservices@gatwickexpress.com",
+          "status": "verified",
+          "source_url": "https://www.gatwickexpress.com/-/media/gtr/files/passenger_charter.pdf",
+          "note": "On Gatwick Express's own passenger charter."
+        }
+      }
+    },
+    "southeastern": {
+      "name": "Southeastern",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.southeasternrailway.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.southeasternrailway.co.uk/help/refunds-and-compensation/delay-repay-compensation",
+          "note": "Online portal. Claim within 28 days.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerservices@southeasternrailway.co.uk",
+          "status": "verified",
+          "source_url": "https://www.southeasternrailway.co.uk/get-in-touch/contact-us",
+          "note": "On Southeastern's own contact page."
+        }
+      }
+    },
+    "northern": {
+      "name": "Northern",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.northernrailway.co.uk/",
+          "status": "verified",
+          "source_url": "https://delayrepay.northernrailway.co.uk/",
+          "note": "Online portal (log in or register). Paper form PDF: https://www.northernrailway.co.uk/sites/default/files/2025-06/Delay%20Repay%20Form%20v1.2.pdf",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "complaints@northernrailway.co.uk",
+          "status": "secondary",
+          "source_url": "https://www.northernrailway.co.uk/about-us/passengers-charter",
+          "note": "Complaints address from the Passenger Charter; not a Delay Repay channel. enquiries@northernrailway.co.uk is also listed."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "enquiries@northernrailway.co.uk",
+          "status": "verified",
+          "source_url": "https://www.northernrailway.co.uk/about-us/contact-directory",
+          "note": "On Northern's own contact directory; complaints@northernrailway.co.uk is also listed in its passenger charter."
+        }
+      }
+    },
+    "transpennine_express": {
+      "name": "TransPennine Express",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.tpexpress.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.tpexpress.co.uk/help/delay-repay-compensation",
+          "note": "Online portal.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "tpecustomer.relations@firstgroup.com",
+          "status": "unverified",
+          "source_url": "https://www.tpexpress.co.uk/~/media/pdfs/delay-repay-form.pdf?la=en",
+          "note": "Only on an old (2018) paper form; likely outdated. Do not use without a re-check."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "enquiries@tpexpress.co.uk",
+          "status": "verified",
+          "source_url": "https://www.tpexpress.co.uk/help/contact-us",
+          "note": "On TPE's own contact page; tpecustomer.relations@tpexpress.co.uk is listed in its charter and Delay Repay form."
+        }
+      }
+    },
+    "scotrail": {
+      "name": "ScotRail",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.scotrail.co.uk/plan-your-journey/our-delay-repay-guarantee",
+          "status": "verified",
+          "source_url": "https://www.scotrail.co.uk/plan-your-journey/our-delay-repay-guarantee",
+          "note": "Delay Repay guarantee page with the online claim link (the link target was not separately opened).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customer.relations@scotrail.co.uk",
+          "status": "verified",
+          "source_url": "https://www.scotrail.co.uk/about-scotrail/contact-us",
+          "note": "General customer relations email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customer.relations@scotrail.co.uk",
+          "status": "verified",
+          "source_url": "https://www.scotrail.co.uk/about-scotrail/contact-us",
+          "note": "On ScotRail's own contact page."
+        }
+      }
+    },
+    "c2c": {
+      "name": "c2c",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.c2c-online.co.uk/help-feedback/delay-repay/",
+          "status": "verified",
+          "source_url": "https://www.c2c-online.co.uk/help-feedback/delay-repay/",
+          "note": "Delay Repay page with the online claim; form link target not separately opened.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "contact@c2crail.co.uk",
+          "status": "verified",
+          "source_url": "https://www.c2c-online.co.uk/help-feedback/contact-us/",
+          "note": "General customer relations email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "contact@c2crail.co.uk",
+          "status": "verified",
+          "source_url": "https://www.c2c-online.co.uk/help-feedback/contact-us/",
+          "note": "On c2c's own contact page."
+        }
+      }
+    },
+    "chiltern": {
+      "name": "Chiltern Railways",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.chilternrailways.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.chilternrailways.co.uk/compensation",
+          "note": "Online portal.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customer.service@chilternrailways.co.uk",
+          "status": "verified",
+          "source_url": "https://www.chilternrailways.co.uk/sites/default/files/files/timetables/Chiltern%20Railways_Complaints%20Handling%20Procedure_2025_ACCESSIBLE.pdf",
+          "note": "On Chiltern's own published documents."
+        }
+      }
+    },
+    "east_midlands_railway": {
+      "name": "East Midlands Railway",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.eastmidlandsrailway.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.eastmidlandsrailway.co.uk/delay-repay",
+          "note": "Online portal; paper form also downloadable. WebFetch refused the EMR site; read with curl.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No Delay Repay claims email found; Delay Repay is online or by post."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No support email on EMR's own pages read."
+        }
+      }
+    },
+    "greater_anglia": {
+      "name": "Greater Anglia",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.greateranglia.co.uk/about-us/our-performance/delay-repay",
+          "status": "verified",
+          "source_url": "https://www.greateranglia.co.uk/about-us/our-performance/delay-repay",
+          "note": "Delay Repay page with the online claim and printable form; claim-link target not separately opened.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "contactcentre@greateranglia.co.uk",
+          "status": "verified",
+          "source_url": "https://www.greateranglia.co.uk/contact-us",
+          "note": "General contact centre email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "contactcentre@greateranglia.co.uk",
+          "status": "verified",
+          "source_url": "https://www.greateranglia.co.uk/contact-us",
+          "note": "On Greater Anglia's own contact page."
+        }
+      }
+    },
+    "transport_for_wales": {
+      "name": "Transport for Wales (TfW Rail)",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.trc.cymru/",
+          "status": "verified",
+          "source_url": "https://tfw.wales/help-and-contact/rail/delay-repay",
+          "note": "Online portal (log in with TfW account); link read from the Delay Repay page. The older delayrepay.tfwrail.wales address no longer loads.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customer.relations@tfwrail.wales",
+          "status": "secondary",
+          "source_url": "https://tfw.wales/help-and-contact/rail/refunds",
+          "note": "Listed for ticket refunds; not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customer.relations@tfwrail.wales",
+          "status": "verified",
+          "source_url": "https://tfw.wales/help-and-contact/rail/refunds",
+          "note": "On TfW's own refunds page."
+        }
+      }
+    },
+    "hull_trains": {
+      "name": "Hull Trains",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.hulltrains.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.hulltrains.co.uk/support-and-contact/refunds-and-compensation",
+          "note": "Online portal.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customerservices.hull@hulltrains.co.uk",
+          "status": "verified",
+          "source_url": "https://www.hulltrains.co.uk/support-and-contact/refunds-and-compensation",
+          "note": "General customer services email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerservices.hull@hulltrains.co.uk",
+          "status": "verified",
+          "source_url": "https://www.hulltrains.co.uk/support-and-contact/refunds-and-compensation",
+          "note": "On Hull Trains' own refunds and compensation page."
+        }
+      }
+    },
+    "grand_central": {
+      "name": "Grand Central",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://compensation.grandcentralrail.com/submission/add",
+          "status": "verified",
+          "source_url": "https://www.grandcentralrail.com/help/refunds-and-compensation",
+          "note": "Online compensation form.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customer.services@grandcentralrail.com",
+          "status": "verified",
+          "source_url": "https://www.grandcentralrail.com/help/contact-us",
+          "note": "General customer services email. refunds@grandcentralrail.com is for ticket refunds only."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customer.services@grandcentralrail.com",
+          "status": "verified",
+          "source_url": "https://www.grandcentralrail.com/help/contact-us",
+          "note": "On Grand Central's own contact page."
+        }
+      }
+    },
+    "lumo": {
+      "name": "Lumo",
+      "mode": "rail",
+      "regime_ids": [
+        "uk_rail_delay_repay"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://delayrepay.lumo.co.uk/",
+          "status": "verified",
+          "source_url": "https://www.lumo.co.uk/help/delay-repay",
+          "note": "Online portal. Claim within 28 days.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customerexperience@lumo.co.uk",
+          "status": "verified",
+          "source_url": "https://www.lumo.co.uk/help/delay-repay",
+          "note": "General customer experience email, not a documented Delay Repay channel."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "customerexperience@lumo.co.uk",
+          "status": "verified",
+          "source_url": "https://www.lumo.co.uk/help/contact-us",
+          "note": "On Lumo's own contact page."
+        }
+      }
+    },
+    "p_and_o_ferries": {
+      "name": "P&O Ferries",
+      "mode": "ferry",
+      "regime_ids": [
+        "ferry_1177_2010"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.poferries.com/en/account/contact-us",
+          "status": "verified",
+          "source_url": "https://www.poferries.com/en/terms-and-conditions/complaints-policy",
+          "note": "Contact form, 'Post-travel/Complaint' option (per complaints policy s.4). Reply aim 14 days, max 28.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "complaint@poferries.com",
+          "status": "verified",
+          "source_url": "https://www.poferries.com/en/terms-and-conditions/complaints-policy",
+          "note": "Care Team complaints email."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "complaint@poferries.com",
+          "status": "verified",
+          "source_url": "https://www.poferries.com/en/terms-and-conditions/complaints-policy",
+          "note": "On P&O's own complaints policy."
+        }
+      }
+    },
+    "dfds": {
+      "name": "DFDS",
+      "mode": "ferry",
+      "regime_ids": [
+        "ferry_1177_2010"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.dfds.com/en-gb/passenger-ferries/customer-service/contact",
+          "status": "verified",
+          "source_url": "https://www.dfds.com/en-gb/passenger-ferries/customer-service/contact",
+          "note": "'Already travelled' section says to complete the claim form within two months of the scheduled departure. The form link is a PDF; its exact URL was not extracted from the page.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "uk.customercare@dfds.com (all routes except Newhaven–Dieppe); customerservices.dieppe@dfds.com (Newhaven–Dieppe)",
+          "status": "verified",
+          "source_url": "https://www.dfds.com/en-gb/passenger-ferries/customer-service/contact",
+          "note": "Customer relations emails for complaints; DFDS aims to respond within 28 days."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "uk.customercare@dfds.com",
+          "status": "verified",
+          "source_url": "https://www.dfds.com/en-gb/passenger-ferries/customer-service/contact",
+          "note": "On DFDS's own contact page; use customerservices.dieppe@dfds.com for Newhaven to Dieppe."
+        }
+      }
+    },
+    "brittany_ferries": {
+      "name": "Brittany Ferries",
+      "mode": "ferry",
+      "regime_ids": [
+        "ferry_1177_2010"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.brittany-ferries.co.uk/information/contact/form",
+          "status": "verified",
+          "source_url": "https://www.brittany-ferries.co.uk/information/contact",
+          "note": "Customer feedback form (official). Topic list not read.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "customer.relations@brittanyferries.com",
+          "status": "secondary",
+          "source_url": "https://www.consumerprotection.org.uk/complain-brittany-ferries",
+          "note": "Non-official source only; not on the operator's own pages read. Do not use without a check."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No support email on Brittany Ferries' own pages read; the address on a non-official site is not used."
+        }
+      }
+    },
+    "stena_line": {
+      "name": "Stena Line",
+      "mode": "ferry",
+      "regime_ids": [
+        "ferry_1177_2010"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.stenaline.co.uk/customer-service/contact-form",
+          "status": "verified",
+          "source_url": "https://www.stenaline.co.uk/customer-service/pre-travel/what-happens-if-my-sailing-is-delayed-or-cancelled",
+          "note": "Choose 'Claim' as the nature of the query.",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email; Stena routes claims through the contact form. (group.travel@stenaline.com on the contact page is for group travel.)"
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No customer support email on Stena Line's own pages read."
+        }
+      }
+    },
+    "national_express": {
+      "name": "National Express",
+      "mode": "coach",
+      "regime_ids": [
+        "coach_181_2011"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.nationalexpress.com/en/help/contact",
+          "status": "verified",
+          "source_url": "https://www.nationalexpress.com/en/help/contact",
+          "note": "Official contact page (live chat, 'email us' form). No dedicated delay-claim form found. The FAQ article on delays failed to load (JS error).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "Contact page offers an email form but no published address."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No customer support email on National Express's own pages read."
+        }
+      }
+    },
+    "megabus": {
+      "name": "Megabus (UK)",
+      "mode": "coach",
+      "regime_ids": [
+        "coach_181_2011"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://www.megabus.co.uk/our-network/contact-us/",
+          "status": "unverified",
+          "source_url": "https://www.megabus.co.uk/our-network/contact-us/",
+          "note": "Page loads (live chat, email, phone); no dedicated claim form found. The UK site is megabus.co.uk (the existing rules.json note says megabus's site refused automated reading).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": "enquiries@megabus.co.uk",
+          "status": "verified",
+          "source_url": "https://www.megabus.co.uk/our-network/contact-us/",
+          "note": "General customer service email, also the route the page gives for complaints; not a dedicated claims address."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "enquiries@megabus.co.uk",
+          "status": "verified",
+          "source_url": "https://www.megabus.co.uk/our-network/contact-us/",
+          "note": "On Megabus's own contact page."
+        }
+      }
+    },
+    "flixbus": {
+      "name": "FlixBus (UK)",
+      "mode": "coach",
+      "regime_ids": [
+        "coach_181_2011"
+      ],
+      "claims": {
+        "web_form": {
+          "value": "https://support.flixbus.com/gb/en/delays-and-cancellations",
+          "status": "verified",
+          "source_url": "https://support.flixbus.com/global/en/submit-complaint",
+          "note": "Contact form at the bottom of the page; FlixBus says claims there are assessed under its T&Cs and EU Passenger Rights. Claim window 3 months from the travel date (existing rules.json).",
+          "load_check": {
+            "curl": "200",
+            "webfetch": true,
+            "loads": true
+          }
+        },
+        "email": {
+          "value": null,
+          "status": "none_found",
+          "source_url": null,
+          "note": "No claims email published; contact form only."
+        },
+        "checked_on": "2026-12-15",
+        "support_email": {
+          "value": "service@flixbus.com",
+          "status": "verified",
+          "source_url": "https://www.flixbus.co.uk/meinfernbus",
+          "note": "Listed on an older FlixBus page on flixbus.co.uk; check before relying on it."
+        }
+      }
+    }
+  }
 }
