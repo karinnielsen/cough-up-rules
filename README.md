@@ -126,4 +126,4 @@ is renamed or removed. Adding a new field doesn't raise it.
 
 ## Licence
 
-No licence has been chosen yet, so the default copyright rules apply.
+The rules are licensed under CC BY 4.0. You can reuse them with credit to Cough Up.
